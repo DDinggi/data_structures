@@ -102,7 +102,52 @@ int main()
 
 void frontBackSplitLinkedList(LinkedList *ll, LinkedList *resultFrontList, LinkedList *resultBackList)
 {
-	/* add your code here */
+	if(ll == NULL || ll -> head == NULL){ //ll이 없는 경우 or ll이 값이 없는 경우
+		return;
+	}
+	ListNode *front_head=NULL, *front_tail=NULL, *back_head=NULL, *back_tail=NULL; //front용 linkedlist와 back용 linkedlist 생성
+	ListNode *current = ll->head;
+	ListNode *next_node;
+	int half_index = (ll->size+1)/2; //pivot 설정
+	
+	for(int i=0;i<half_index;i++){//front 리스트 구성
+		next_node = current -> next;
+		current -> next = NULL;
+
+		if(front_head == NULL){//빈 리스트인경우
+			front_head = current;
+			front_tail = current;
+		}
+		else{
+			front_tail -> next = current;
+			front_tail = current;
+		}
+		current = next_node;
+	}
+	for(int i = half_index; i < ll->size; i++){
+		next_node = current -> next;
+		current -> next = NULL;
+
+		if(back_head == NULL){
+			back_head = current;
+			back_tail = current;
+		}
+		else{
+			back_tail -> next = current;
+			back_tail = current;
+		}
+		current = next_node;
+	}
+	
+	resultFrontList->head = front_head;
+    resultFrontList->size = half_index;
+
+    resultBackList->head = back_head;
+    resultBackList->size = ll->size - half_index;
+
+    ll->head = NULL; //더블free 방지 -> result_front와 ll->head는 같은 주소를 가지고 있으므로
+    ll->size = 0;
+	
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

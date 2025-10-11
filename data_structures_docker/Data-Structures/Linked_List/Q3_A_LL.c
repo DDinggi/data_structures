@@ -86,7 +86,49 @@ int main()
 
 void moveOddItemsToBack(LinkedList *ll)
 {
-	/* add your code here */
+		if(ll == NULL || ll ->head == NULL || ll ->head -> next == NULL){ ;//ll이 없거나 ll의 값이 없거나 ll의 원소가 한 개이거나일 때
+			return;
+		}
+		ListNode *even_head = NULL, *even_tail = NULL, *odd_head = NULL, *odd_tail = NULL; //짝수linkedlist와 홀수linkedlist를 위한 node
+
+		ListNode *current = ll->head; 
+		ListNode *next_node;
+
+		while(current != NULL){
+			next_node = current->next;
+			current->next = NULL;
+
+			if(current->item%2 == 0){ //current node의 값이 짝수일 경우
+				if(even_head == NULL){ //even list에 값이 없을 경우
+					even_head = current;
+					even_tail = current;
+				}
+				else{
+					even_tail -> next = current; //even list에 값이 있을 경우 list의 tail에 현재 값을 이어준다.
+					even_tail = current;
+				}
+			}
+			else{
+				if(odd_head == NULL){
+					odd_head = current;
+					odd_tail = current;
+				}
+				else{
+					odd_tail -> next = current;
+					odd_tail = current;
+				}
+			}
+			current = next_node;
+			
+		}
+	if(even_head == NULL){
+		ll->head = odd_head; //even이 NULL일 경우 tail도 NULL이므로 odd와 이을 수 없다.
+	}
+	else{
+		even_tail->next = odd_head; //even + odd
+		ll->head = even_head;
+	}
+
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

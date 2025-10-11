@@ -88,7 +88,37 @@ int main()
 
 int moveMaxToFront(ListNode **ptrHead)
 {
+	if (ptrHead == NULL || *ptrHead == NULL) return -1; // 빈 리스트
     /* add your code here */
+	ListNode *current = *ptrHead;
+	ListNode *prev_node = NULL; //이전 노드 기억
+	ListNode *max_before_node = NULL; //max의 이전 노드 기억 (prev_node를 통해), max값 뺀 후 current->next와 이어줌
+	ListNode *max_node = current; //따로 빼서 맨앞으로 연결
+
+	int max_val = current->item;
+	int index = 0;
+	int max_index = 0;
+
+	while(current != NULL){
+		if(current->item > max_val){ //max값 갱신
+			max_val = current->item; //max_value 갱신
+			max_index = index; //max_index 갱신
+			max_before_node = prev_node; //max이전노드 갱신
+			max_node = current; //max노드 갱신
+		}
+		index ++;
+		prev_node = current;
+		current = current->next; //다음으로 넘어감
+	}
+	if(max_before_node == NULL){ //max가 첫째 인덱스에 있으면 따로 동작 필요없음
+		return 0;
+	}
+	else{ 
+		max_before_node->next = max_node->next; //max노드의 앞뒤노드 연결
+	}
+	max_node->next = *ptrHead; //max노드를 ptrhead를 가리키도록 업데이트
+	*ptrHead = max_node; //링크드리스트의 헤드를 max노드로 변경
+	return max_index;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

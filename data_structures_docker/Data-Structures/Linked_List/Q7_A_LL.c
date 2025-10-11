@@ -87,7 +87,22 @@ int main()
 
 void RecursiveReverse(ListNode **ptrHead)
 {
-	/* add your code here */
+	ListNode *current = *ptrHead;
+	ListNode *next_node;
+
+	if (ptrHead == NULL || current == NULL || current -> next == NULL){return;} //마지막 노드 전까지 탐색
+
+	ListNode *first = *ptrHead;
+	ListNode *back = current->next;
+	RecursiveReverse(&(back));
+	
+	printf("%d", current -> item);
+	first -> next -> next = first; //다음다음노드가 자신을 가리키게 함 -> 역방향
+	first -> next = NULL; //원래 방향을 끊어줌
+
+	*ptrHead = back;
+	
+	
 }
 
 //////////////////////////////////////////////////////////////////////////////////

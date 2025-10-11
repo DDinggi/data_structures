@@ -104,6 +104,27 @@ int main()
 void alternateMergeLinkedList(LinkedList *ll1, LinkedList *ll2)
 {
     /* add your code here */
+	ListNode *cur1, *cur2;
+	ListNode *next1, *next2; //cur1과 cur2 화살표를 옮겨주기 위한 temp
+	cur1 = ll1->head;
+	cur2 = ll2->head;
+	int idx = 0;
+	int move_count = 0;
+	while(cur1 != NULL && cur2 != NULL){
+		next1 = cur1->next;
+		next2 = cur2->next;
+		
+		cur1->next = cur2; //cur1은 cur2 node를 가리킴
+		move_count++; //cur1이 가리키는 만큼 ll1 숫자 사이에 끼임
+		cur2->next = next1; //cur2는 cur1의 next를 가리킴
+		cur1 = next1;
+		cur2 = next2;
+	}
+
+	ll1->size += move_count; 
+	ll2->size -= move_count;
+	ll2 -> head = cur2; //이동한 만큼 linkedlist에서 잘라줌
+
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

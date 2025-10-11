@@ -12,13 +12,13 @@ Purpose: Implementing the required functions for Question 1 */
 //////////////////////////////////////////////////////////////////////////////////
 
 typedef struct _listnode{
-	int item;
-	struct _listnode *next;
+	int item;	//값
+	struct _listnode *next; //다음 노드의 주소, NULL인 상태에서 끝남
 } ListNode;			// You should not change the definition of ListNode
 
 typedef struct _linkedlist{
 	int size;
-	ListNode *head;
+	ListNode *head;	//첫 노드의 주소를 저장
 } LinkedList;			// You should not change the definition of LinkedList
 
 
@@ -90,7 +90,19 @@ int main()
 
 int insertSortedLL(LinkedList *ll, int item)
 {
-	/* add your code here */
+    if (ll == NULL) return -1; //ll 리스트 객체포인터 자체가 없음
+
+    ListNode *cur = ll->head;  //cur은 ll->head와 동일한 노드를 가리킴
+    int idx = 0;
+
+    //item 이상(또는 리스트 끝)를 찾는다.
+    while (cur != NULL && cur->item < item) {
+        cur = cur->next;
+        idx++;
+    }
+	if(cur != NULL && cur->item == item){return -1;} //중복 방지
+	
+    return insertNode(ll, idx, item);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
