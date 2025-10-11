@@ -113,12 +113,28 @@ int main()
 
 void createStackFromLinkedList(LinkedList *ll, Stack *s)
 {
-    /* add your code here */
+    ListNode *current = ll->head;
+	while(current != NULL){
+		push(s, current ->item);
+		current = current ->next;
+	}
 }
 
 void removeEvenValues(Stack *s)
 {
-	/* add your code here */
+	Stack temp; //새 stack temp 생성
+	temp.ll.size = 0; //stack size 초기화
+	temp.ll.head = NULL;//stack head 초기화
+	int n = s->ll.size;
+	for(int i = 0; i < n; i ++){
+		int x = pop(s);
+		if(x%2==1){ //홀수일 경우 temp에 넣어둠(역순)
+			push(&temp, x);
+		}
+	}
+	while(temp.ll.size>0){
+		push(s, pop(&temp));//temp의 스택을 다시 s로 빼냄
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////////////

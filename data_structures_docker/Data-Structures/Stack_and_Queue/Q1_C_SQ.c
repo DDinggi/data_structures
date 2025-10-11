@@ -116,12 +116,28 @@ int main()
 
 void createQueueFromLinkedList(LinkedList *ll, Queue *q)
 {
-	/* add your code here */
+	ListNode *current = ll->head;
+	if(ll == NULL || ll->head == NULL){return;}
+	while (current != NULL)
+	{
+		enqueue(q, current->item);
+		current = current -> next;
+	}
+	
 }
 
 void removeOddValues(Queue *q)
 {
-	/* add your code here */
+	if (isEmptyQueue(q) == 1) return; 
+	int n = q->ll.size; //구조체 Queue 안 ll이 *ll이 아닌 ll로 선언되어있어 포인터가 아닌 값이라 ->가 아닌 .size
+	for(int i = 0; i<n; i++){
+		int x;
+		x = dequeue(q);
+		if (x % 2 == 0) {
+            //짝수이면 큐의 맨 뒤에 다시 넣어줌
+            enqueue(q, x);
+        }
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////////////

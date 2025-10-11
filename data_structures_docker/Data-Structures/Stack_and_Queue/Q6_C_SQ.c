@@ -111,7 +111,13 @@ int main()
 
 void removeUntil(Stack *s, int value)
 {
-/* add your code here */
+	int n = s->ll.size;
+	for(int i = 0; i < n; i ++){
+		if(peek(s) == value){ //value값 찾을때까지 pop
+			return;
+		}
+		pop(s);
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////////////

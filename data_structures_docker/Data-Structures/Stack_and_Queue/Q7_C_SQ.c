@@ -8,7 +8,7 @@ Purpose: Implementing the required functions for Question 7 */
 
 #include <stdio.h>
 #include <stdlib.h>
-
+#include <string.h>
 #define MIN_INT -1000
 
 //////////////////////////////////////////////////////////////////////////////////
@@ -47,7 +47,7 @@ void removeAllItems(LinkedList *ll);
 ListNode * findNode(LinkedList *ll, int index);
 int insertNode(LinkedList *ll, int index, int value);
 int removeNode(LinkedList *ll, int index);
-
+int is_pair(char open, char close);
 //////////////////////////// main() //////////////////////////////////////////////
 
 int main()
@@ -97,14 +97,53 @@ int main()
 		}
 
 	}
-
 	return 0;
 }
 
 ////////////////////////////////////////////////////////////
 int balanced(char *expression)
 {
-/* add your code here */
+	Stack s;
+	s.ll.head = NULL;
+	s.ll.size = 0;
+
+	int n = strlen(expression);
+	char prev;
+	for(int i = 0; i < n; i++){
+
+		char cur = expression[i];
+		
+		if(cur == '(' || cur == '[' || cur == '{'){
+			push(&s, cur);
+		}
+		else if(cur == ')' || cur == ']' || cur == '}'){
+			if(isEmptyStack(&s)){ //닫는 괄호가 더 많음
+				return 1;
+			}
+			else{
+				prev = peek(&s);
+				if(is_pair(prev, cur)){ //맞는 괄호는 스택에서 빼줌(여는괄호)
+					pop(&s);
+					continue;
+				}
+				else{ //괄호 짝이 안맞음
+					return 1;
+				}
+
+			}
+		}
+	}
+	if(isEmptyStack(&s)){
+		return 0;} //여는 괄호가 더 많음
+	else{
+		return 1;}
+
+}
+int is_pair(char open, char close) { //앞뒤 괄호 비교 함수
+    if (open == '(' && close == ')') return 1;
+    if (open == '{' && close == '}') return 1;
+    if (open == '[' && close == ']') return 1;
+    return 0;
 }
 
 ////////////////////////////////////////////////////////////

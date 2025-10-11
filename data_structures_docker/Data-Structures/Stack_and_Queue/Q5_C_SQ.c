@@ -109,7 +109,11 @@ int main()
 
 void recursiveReverse(Queue *q)
 {
-/* add your code here */
+	if(isEmptyQueue(q))return;
+	int n = q->ll.size;
+	int front = dequeue(q);
+	recursiveReverse(q);
+	enqueue(q, front);	//queue에 5부터 순서대로 넣음, 선입선출이므로 역순으로 저장됨
 }
 
 //////////////////////////////////////////////////////////////////

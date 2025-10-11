@@ -103,7 +103,17 @@ int main()
 
 int isStackPairwiseConsecutive(Stack *s)
 {
-  /* add your code here */
+	int n = s->ll.size;
+	if(n%2 == 1){return 0;}
+	for(int i = 0; i < n; i += 2){ //n이 짝수일 때만 비교하므로 두개씩 계산
+		int x = pop(s);
+		int y = pop(s);
+		if(abs(x-y) == 1){continue;}
+		else{
+			return 0;
+		}
+	}
+	return 1;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

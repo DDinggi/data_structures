@@ -112,7 +112,20 @@ int main()
 
 void reverse(Queue *q)
 {
-/* add your code here */
+	Stack s;
+	s.ll.head = NULL;
+	s.ll.size = 0;
+	int n = q->ll.size;
+	for(int i = 0; i < n; i++)
+	{
+		int x = dequeue(q);	//stack에 넣으면 후입선출이므로 자동으로 역순 
+		push(&s, x);
+	}
+	
+	s.ll.size = q->ll.size;
+	q->ll.head = s.ll.head;
+	s.ll.head = NULL;
+
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
