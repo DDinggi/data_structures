@@ -103,7 +103,9 @@ int main()
 int sumOfOddNodes(BTNode *node)
 
 {
-    /* add your code here */
+    if(node == NULL){return 0;}
+    int num = (node->item%2 == 1) ? node->item:0; //홀수인 경우에만 item값
+    return num + sumOfOddNodes(node->left) + sumOfOddNodes(node->right);
 }
 
 //////////////////////////////////////////////////////////////////////////////////

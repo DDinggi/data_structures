@@ -8,7 +8,7 @@ Purpose: Implementing the required functions for Question 8 */
 
 #include <stdio.h>
 #include <stdlib.h>
-
+#define max(a, b) ((a)>(b)?a:b)
 //////////////////////////////////////////////////////////////////////////////////
 
 typedef struct _btnode
@@ -102,7 +102,13 @@ int main()
 
 int hasGreatGrandchild(BTNode *node)
 {
-	/* add your code here */
+	if(node == NULL){return -1;}
+    int lh = hasGreatGrandchild(node->left);
+    int rh = hasGreatGrandchild(node->right);
+    int height = max(lh, rh) + 1;
+    if(height >= 3){printf("%d ", node->item);}//증손일 경우(leafnode-> 0 ~ -> 3이상일 경우)
+    return height;
+
 }
 
 //////////////////////////////////////////////////////////////////////////////////

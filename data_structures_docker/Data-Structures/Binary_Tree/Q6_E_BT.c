@@ -8,7 +8,6 @@ Purpose: Implementing the required functions for Question 6 */
 
 #include <stdio.h>
 #include <stdlib.h>
-
 //////////////////////////////////////////////////////////////////////////////////
 
 typedef struct _btnode
@@ -105,7 +104,11 @@ int main()
 
 void printSmallerValues(BTNode *node, int m)
 {
-	/* add your code here */
+	if(node == NULL){return;}
+    int val = node->item;
+    if(val < m){printf("%d ", val);}    //m보다 작은 경우에만 출력
+    printSmallerValues(node->left, m);
+    printSmallerValues(node->right, m);
 }
 
 //////////////////////////////////////////////////////////////////////////////////

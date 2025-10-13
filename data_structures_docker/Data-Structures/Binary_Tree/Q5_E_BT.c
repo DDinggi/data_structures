@@ -105,7 +105,12 @@ int main()
 
 void mirrorTree(BTNode *node)
 {
-	/* add your code here */
+    if(node == NULL){return;}
+	mirrorTree(node->left);
+    mirrorTree(node->right);
+    struct _btnode *temp = node->left; //포인터를 담을 temp
+    node->left = node->right;   //swap
+    node->right = temp;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

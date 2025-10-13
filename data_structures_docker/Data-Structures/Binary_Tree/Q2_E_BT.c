@@ -8,7 +8,7 @@ Purpose: Implementing the required functions for Question 2 */
 
 #include <stdio.h>
 #include <stdlib.h>
-
+#define max(a, b) ((a) > (b) ? (a) : (b)) // max함수 선언
 //////////////////////////////////////////////////////////////////////////////////
 typedef struct _btnode{
 	int item;
@@ -96,8 +96,11 @@ int main()
 
 int maxHeight(BTNode *node)
 
-{
-    /* add your code here */
+{   //관례: 빈 트리 -1 or 0 설정
+    if(node == NULL){return -1;} //리프의 자식
+    int lm = maxHeight(node->left);
+    int rm = maxHeight(node->right);
+    return max(lm, rm) + 1; 
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

@@ -8,6 +8,7 @@ Purpose: Implementing the required functions for Question 7 */
 
 #include <stdio.h>
 #include <stdlib.h>
+#define min(a, b) ((a)<(b) ? a:b)
 
 //////////////////////////////////////////////////////////////////////////////////
 
@@ -102,7 +103,13 @@ int main()
 
 int smallestValue(BTNode *node)
 {
-	/* add your code here */
+	if(node == NULL){return INT_MAX;}
+    
+    int lm = smallestValue(node->left);
+    int rm = smallestValue(node->right);
+    int lrm = min(lm, rm);
+    return min(lrm, node->item);
+
 }
 
 //////////////////////////////////////////////////////////////////////////////////

@@ -115,6 +115,7 @@ void reverse(Queue *q)
 	Stack s;
 	s.ll.head = NULL;
 	s.ll.size = 0;
+	s.ll.tail = NULL;
 	int n = q->ll.size;
 	for(int i = 0; i < n; i++)
 	{

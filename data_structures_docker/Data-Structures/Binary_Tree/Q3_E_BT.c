@@ -101,7 +101,11 @@ int main()
 int countOneChildNodes(BTNode *node)
 
 {
-    /* add your code here */
+    if(node == NULL){return 0;}
+    int self = 0;
+    if(node->left == NULL && node->right == NULL){self = 0;}
+    else if(node->left == NULL || node->right == NULL){self = 1;} //XOR로 축약 가능
+    return countOneChildNodes(node->left) + countOneChildNodes(node->right) + self;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

@@ -116,6 +116,7 @@ int main()
 
 void createQueueFromLinkedList(LinkedList *ll, Queue *q)
 {
+	//null추가하기
 	ListNode *current = ll->head;
 	if(ll == NULL || ll->head == NULL){return;}
 	while (current != NULL)
@@ -128,6 +129,7 @@ void createQueueFromLinkedList(LinkedList *ll, Queue *q)
 
 void removeOddValues(Queue *q)
 {
+	//null체크
 	if (isEmptyQueue(q) == 1) return; 
 	int n = q->ll.size; //구조체 Queue 안 ll이 *ll이 아닌 ll로 선언되어있어 포인터가 아닌 값이라 ->가 아닌 .size
 	for(int i = 0; i<n; i++){
