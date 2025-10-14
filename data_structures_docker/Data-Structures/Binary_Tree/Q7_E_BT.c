@@ -108,7 +108,7 @@ int smallestValue(BTNode *node)
     int lm = smallestValue(node->left);
     int rm = smallestValue(node->right);
     int lrm = min(lm, rm);
-    return min(lrm, node->item);
+    return min(lrm, node->item); //현재 노드와 자식노드들중 가장 작은값을 비교
 
 }
 

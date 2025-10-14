@@ -90,8 +90,25 @@ int main()
 
 void inOrderTraversal(BSTNode *root)
 {
-	 /* add your code here */
+	Stack stack;
+	stack.top = NULL;
+	BSTNode *current = root;
+
+	while(!isEmpty(&stack)){pop(&stack);} //스택 비우기
+	while(!isEmpty(&stack) || current != NULL){ //현재보다 조상 노드가 스택에 있거나 || 가장 최근에 출력한 노드의 right이 NULL이 아니거나
+		while(current != NULL){ //처음에는 left에 있는 노드 쭉 넣기 && 출력한 노드 right에 있는 노드의 left 전부 넣기
+			push(&stack, current);
+			current = current->left;
+		}
+
+		current = pop(&stack);
+		printf("%d ", current->item);
+
+		current = current->right;
+	}
+    
 }
+
 
 ///////////////////////////////////////////////////////////////////////////////
 

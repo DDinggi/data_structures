@@ -91,7 +91,63 @@ int main()
 
 void postOrderIterativeS1(BSTNode *root)
 {
-	 /* add your code here */
+	Stack stack;
+	stack.top = NULL;
+	BSTNode *current = root;
+	BSTNode *temp = NULL;
+	BSTNode *prev = NULL;
+	while(root == NULL){return;}
+	while(!isEmpty(&stack)){pop(&stack);}
+	while(!isEmpty(&stack)||current != NULL){
+		while(current!=NULL){
+			push(&stack, current);
+			current = current->left;
+	 	}	
+	}
+
+	BSTNode *node = peek(&stack);
+
+	if(node->right == NULL || node->right == prev){
+		printf("%d ", node->item);
+		pop(&stack);
+		prev = node;
+	}
+	else{
+		current = node->right;
+	}
+
+
+
+	//트리 파괴 순회(돌긴함)
+	// Stack stack;
+	// stack.top = NULL;
+	// BSTNode *current = root;
+	// BSTNode *temp = NULL;
+	// while(root == NULL){return;}
+	// while(!isEmpty(&stack)){pop(&stack);}
+	// while(!isEmpty(&stack)||current != NULL){
+	// 	while(current!=NULL){
+	// 		push(&stack, current);
+	// 		current = current->left;
+	// 	}
+		
+	// 	current = pop(&stack);
+	// 	if(current == root){//root는 맨 뒤로
+	// 		current = current->right;	
+	// 		continue;
+	// 	}
+	// 	if(current->right == NULL){
+	// 		printf("%d ", current->item);
+	// 		current = current->right;
+	// 	}
+	// 	else{
+	// 		temp = current->right;
+	// 		current->right = NULL;
+	// 		push(&stack, current);
+	// 		current = temp;
+	// 	}
+	// }
+	// printf("%d", root->item);
 }
 
 ///////////////////////////////////////////////////////////////////////////////

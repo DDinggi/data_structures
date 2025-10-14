@@ -91,8 +91,44 @@ int main()
 
 void postOrderIterativeS2(BSTNode *root)
 {
-	 /* add your code here */
+	if(root == NULL){return;}
+	Stack stack;
+	stack.top = NULL;
+	BSTNode *current = root;
+	Stack stack2;
+	stack2.top = NULL;
+	while(!isEmpty(&stack)){pop(&stack);}
+	
+	while(current != NULL || !isEmpty(&stack)){
+		while(current != NULL){
+			push (&stack2, current);
+			push(&stack, current);
+			current = current->right;
+		}
+		current = pop(&stack);
+		current = current->left;
+	}
+	while(!isEmpty(&stack2)){printf("%d ", pop(&stack2)->item);}
 }
+
+	//gpt 풀이
+	// Stack stack1, stack2;
+	// stack1.top = NULL;
+	// stack2.top = NULL;
+	// push(&stack1, root);
+
+	// while(!isEmpty(&stack1)){
+	// 	BSTNode *node = pop(&stack1);
+	// 	push(&stack2, node);
+	// 	if(node->left != NULL){push(&stack1, node->left);}
+	// 	if(node->right != NULL){push(&stack1, node->right);}
+	// }
+	// while(!isEmpty(&stack2)){
+	// 	printf("%d", pop(&stack2)->item);
+	// }
+    
+
+
 
 /* Given a binary search tree and a key, this function
    deletes the key and returns the new root. Make recursive function. */

@@ -119,7 +119,8 @@ int identical(BTNode *tree1, BTNode *tree2)
     if(tree1 == NULL && tree2 == NULL){return 1;} //tree1과 tree2가 모두 없을경우
     if(tree1 == NULL || tree2 == NULL){return 0;} //tree1과 tree2중 하나가 없을 경우
     if(tree1 -> item != tree2->item){return 0;} //tree1의 값과 tree2의 값이 다를 경우
-    return identical(tree1->left, tree2->left) && identical(tree1->right, tree2->right); //left끼리 같고, right끼리 같으면 return 1
+    return identical(tree1->left, tree2->left) && identical(tree1->right, tree2->right); 
+    //현재 노드값이 있고 tree1 tree2의 자식이 모두 같고, 현재 노드도 같고
 }
 
 /////////////////////////////////////////////////////////////////////////////////

@@ -93,8 +93,21 @@ int main()
 
 void levelOrderTraversal(BSTNode* root)
 {
+	if (root == NULL){return;}
+	Queue queue;
+	BSTNode *current = root; 
+	queue.head = NULL;
+	queue.tail = NULL;
+	enqueue(&queue.head, &queue.tail, root); 
+	
+	while(!isEmpty(queue.head)){ //enqueue에서 동적할당, queue.head/tail에 값들어감
+		BSTNode *current = dequeue(&queue.head, &queue.tail); //bfs 탐색
+		printf("%d ", current->item);
+		if(current->left != NULL){enqueue(&queue.head, &queue.tail, current->left);}
+		if(current->right != NULL){enqueue(&queue.head, &queue.tail, current->right);}
+	}
+	
 
-    /* add your code here */
 }
 
 ///////////////////////////////////////////////////////////////////////////////
