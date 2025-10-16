@@ -95,8 +95,6 @@ void preOrderIterative(BSTNode *root)
 	stack.top = NULL;
 	BSTNode *current = root;
 	
-	while(!isEmpty(&stack)){pop(&stack);}
-	
 	while(current != NULL || !isEmpty(&stack)){
 		while(current != NULL){
 			printf("%d ", current->item);

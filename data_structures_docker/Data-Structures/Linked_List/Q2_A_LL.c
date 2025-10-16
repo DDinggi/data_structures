@@ -103,30 +103,43 @@ int main()
 
 void alternateMergeLinkedList(LinkedList *ll1, LinkedList *ll2)
 {
-    /* add your code here */
-	ListNode *cur1, *cur2;
-	ListNode *next1, *next2; //cur1과 cur2 화살표를 옮겨주기 위한 temp
-	cur1 = ll1->head;
-	cur2 = ll2->head;
-	int idx = 0;
-	int move_count = 0;
-	while(cur1 != NULL && cur2 != NULL){
-		next1 = cur1->next;
-		next2 = cur2->next;
-		
-		cur1->next = cur2; //cur1은 cur2 node를 가리킴
-		move_count++; //cur1이 가리키는 만큼 ll1 숫자 사이에 끼임
-		cur2->next = next1; //cur2는 cur1의 next를 가리킴
-		cur1 = next1;
-		cur2 = next2;
-	}
+    /* ll1의 각 노드 뒤에 ll2의 노드를 하나씩 끼운다.
+       - 옮겨진 노드는 ll2에서 빠진다 (head/size 갱신).
+       - 시간 O(min(n,m)), 추가 공간 O(1). */
 
-	ll1->size += move_count; 
-	ll2->size -= move_count;
-	ll2 -> head = cur2; //이동한 만큼 linkedlist에서 잘라줌
+    //포인터 유효성 및 빈 리스트 처리
+    if (!ll1 || !ll2) return;            // 리스트 구조체 포인터 자체가 NULL인 경우 종료
+    if (ll2->head == NULL) return;       // ll2의 노드가 빈 경우
+    if (ll1->head == NULL) return;       // ll1의 노드가 빈 경우
 
+    // cur1/cur2 = 현재 노드, next1/next2 = 다음 노드 백업
+    ListNode *cur1 = ll1->head;
+    ListNode *cur2 = ll2->head;
+    ListNode *next1, *next2;
+    int move_count = 0;       // ll2에서 ll1로 옮긴 노드 수
+
+
+    while (cur1 != NULL && cur2 != NULL) {
+        // 다음 위치 백업
+        next1 = cur1->next;
+        next2 = cur2->next;
+
+        // cur1 -> cur2 -> next1으로 포인터를 옮겨줌
+        cur1->next = cur2;    
+        move_count++;
+
+        cur2->next = next1;   
+
+        // 백업한 다음 위치로 이동
+        cur1 = next1;
+        cur2 = next2;
+    }
+
+    // 사이즈/헤드 갱신 (ll2는 남은 노드부터 시작)
+    ll1->size += move_count;
+    ll2->size -= move_count;
+    ll2->head = cur2;         // ll2에서 옮긴 만큼 잘라낸 결과의 시작점
 }
-
 ///////////////////////////////////////////////////////////////////////////////////
 
 void printList(LinkedList *ll){

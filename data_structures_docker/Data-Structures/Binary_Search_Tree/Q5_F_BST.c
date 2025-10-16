@@ -91,7 +91,7 @@ int main()
 
 void postOrderIterativeS2(BSTNode *root)
 {
-	if(root == NULL){return;}
+	if(root == NULL){return;} //역순 + 오른쪽으로 돌기
 	Stack stack;
 	stack.top = NULL;
 	BSTNode *current = root;
@@ -111,7 +111,6 @@ void postOrderIterativeS2(BSTNode *root)
 	while(!isEmpty(&stack2)){printf("%d ", pop(&stack2)->item);}
 }
 
-	//gpt 풀이
 	// Stack stack1, stack2;
 	// stack1.top = NULL;
 	// stack2.top = NULL;
@@ -129,14 +128,50 @@ void postOrderIterativeS2(BSTNode *root)
     
 
 
-
-/* Given a binary search tree and a key, this function
-   deletes the key and returns the new root. Make recursive function. */
-BSTNode* removeNodeFromTree(BSTNode *root, int value)
-{
-	/* add your code here */
+static BSTNode* findMin(BSTNode* node) {
+    // 가장 왼쪽 아래에 있는 노드가 최솟값이므로 찾아 반환합니다.
+    while (node && node->left != NULL) {
+        node = node->left;
+    }
+    return node;
 }
-///////////////////////////////////////////////////////////////////////////////
+
+BSTNode* removeNodeFromTree(BSTNode *root, int value)	//이건 피드백 괜찮습니다.
+{
+    if (root == NULL) return NULL;
+
+    if (value < root->item) {
+        // 왼쪽 서브트리에서 삭제 후, 연결 갱신
+        root->left = removeNodeFromTree(root->left, value);
+    } else if (value > root->item) {
+        // 오른쪽 서브트리에서 삭제 후, 연결 갱신
+        root->right = removeNodeFromTree(root->right, value);
+    } else {
+        // 삭제 대상 노드 발견
+        if (root->left == NULL && root->right == NULL) {
+            // 1) 리프 노드
+            free(root);
+            return NULL;
+        } else if (root->left == NULL) {
+            // 2) 오른쪽 자식만 있음
+            BSTNode *r = root->right;
+            free(root);
+            return r;
+        } else if (root->right == NULL) {
+            // 3) 왼쪽 자식만 있음
+            BSTNode *l = root->left;
+            free(root);
+            return l;
+        } else {
+            // 4) 두 자식 모두 있음 → 후계자(오른쪽 서브트리의 최소값)로 대체
+            BSTNode *succ = findMin(root->right);
+            root->item = succ->item;
+            // 후계자 노드를 오른쪽 서브트리에서 제거
+            root->right = removeNodeFromTree(root->right, succ->item);
+        }
+    }
+    return root;
+}
 
 void insertBSTNode(BSTNode **node, int value){
 	if (*node == NULL)
